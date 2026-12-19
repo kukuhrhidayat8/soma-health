@@ -1,0 +1,6 @@
+{
+  "name": "Soma",
+  "description": "Kalkulator BMI standar Kemenkes Indonesia dan pelacak berat badan ideal mingguan dengan target aman dan tips sehat sesuai kondisi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

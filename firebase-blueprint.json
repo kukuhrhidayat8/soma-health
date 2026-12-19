@@ -1,0 +1,113 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil antropometri dan target berat badan ideal milik pengguna (tanpa PII seperti email/nomor telepon).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID pemilik profil (Firebase Auth UID).",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "heightCm": {
+          "type": "number",
+          "description": "Tinggi badan dalam sentimeter (100 - 250)."
+        },
+        "startWeightKg": {
+          "type": "number",
+          "description": "Berat badan awal dalam kilogram (20 - 350)."
+        },
+        "currentWeightKg": {
+          "type": "number",
+          "description": "Berat badan terkini dalam kilogram (20 - 350)."
+        },
+        "targetWeightKg": {
+          "type": "number",
+          "description": "Target berat badan dalam kilogram (20 - 350)."
+        },
+        "age": {
+          "type": "number",
+          "description": "Usia pengguna dalam tahun (5 - 120)."
+        },
+        "gender": {
+          "type": "string",
+          "description": "Jenis kelamin biologis untuk profil.",
+          "enum": ["male", "female"]
+        },
+        "weeklyPaceKg": {
+          "type": "number",
+          "description": "Laju perubahan berat yang disarankan dalam kg/minggu (0.25 - 0.5)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembuatan dokumen (server timestamp)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembaruan terakhir (server timestamp)."
+        }
+      },
+      "required": [
+        "ownerId",
+        "heightCm",
+        "startWeightKg",
+        "currentWeightKg",
+        "targetWeightKg",
+        "age",
+        "gender",
+        "weeklyPaceKg",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WeightLog": {
+      "title": "WeightLog",
+      "description": "Catatan berat badan mingguan milik pengguna.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID pemilik catatan (Firebase Auth UID).",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "weightKg": {
+          "type": "number",
+          "description": "Berat badan tercatat dalam kilogram (20 - 350)."
+        },
+        "date": {
+          "type": "string",
+          "description": "Tanggal penimbangan dalam format YYYY-MM-DD.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "note": {
+          "type": "string",
+          "description": "Catatan singkat opsional (maksimal 200 karakter).",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pencatatan dokumen (server timestamp)."
+        }
+      },
+      "required": ["ownerId", "weightKg", "date", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Dokumen profil kesehatan dan target berat badan ideal milik pengguna yang terautentikasi."
+    },
+    "/users/{userId}/weightLogs/{logId}": {
+      "schema": { "$ref": "#/entities/WeightLog" },
+      "description": "Subkoleksi catatan berat badan mingguan milik pengguna."
+    }
+  }
+}
